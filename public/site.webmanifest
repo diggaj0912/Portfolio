@@ -1,0 +1,1 @@
+{ "name": "Diggaj Sharma", "short_name": "Diggaj", "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }], "theme_color": "#05050a", "background_color": "#05050a", "display": "standalone", "start_url": "/" }

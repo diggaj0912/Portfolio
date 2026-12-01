@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { useRef } from 'react';
 import { Magnetic } from '../components/Magnetic';
 import { SplitReveal } from '../components/Reveal';
@@ -42,7 +42,7 @@ export function Hero({ ready }: { ready: boolean }) {
     >
       {/* ── Portrait ─────────────────────────────────────────── */}
       <motion.div
-        className="absolute inset-0 -z-10 lg:left-auto lg:w-[62%]"
+        className="absolute inset-x-0 top-0 -z-10 h-[68svh] sm:h-[78svh] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_38%)]"
         style={{ y: imgY, scale: imgScale }}
         initial={{ opacity: 0, scale: 1.06 }}
         animate={ready ? { opacity: 1, scale: 1 } : {}}
@@ -62,21 +62,23 @@ export function Hero({ ready }: { ready: boolean }) {
             style={{ backgroundImage: `url(${heroLqip})`, backgroundSize: 'cover' }}
           />
         </picture>
+        {/* mobile/tablet: melt the bottom of the portrait into the page */}
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,10,0.55)_0%,rgba(5,5,10,0)_22%,rgba(5,5,10,0)_45%,rgba(5,5,10,0.8)_78%,#05050a_100%)] lg:hidden" />
       </motion.div>
 
       {/* ── Lighting & legibility overlays ───────────────────── */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {/* desktop: fade portrait into the black text column */}
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#05050a_36%,rgba(5,5,10,0.85)_48%,rgba(5,5,10,0.2)_70%,rgba(5,5,10,0)_100%)] lg:block" />
-        {/* mobile: darken the lower half where text sits */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,10,0.55)_0%,rgba(5,5,10,0.15)_25%,rgba(5,5,10,0.75)_55%,#05050a_82%)] lg:bg-[linear-gradient(180deg,rgba(5,5,10,0.6)_0%,rgba(5,5,10,0)_22%,rgba(5,5,10,0)_70%,#05050a_100%)]" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(5,5,10,0.7)_30%,rgba(5,5,10,0.45)_48%,rgba(5,5,10,0.1)_70%,rgba(5,5,10,0)_100%)] lg:block" />
+        {/* desktop: top/bottom vignette */}
+        <div className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(5,5,10,0.6)_0%,rgba(5,5,10,0)_22%,rgba(5,5,10,0)_70%,#05050a_100%)] lg:block" />
         {/* cinematic colour light */}
         <div className="absolute -left-[10%] top-[-20%] h-[70vh] w-[70vh] rounded-full bg-accent/25 blur-[140px] animate-drift" />
         <div className="absolute bottom-[-25%] right-[5%] h-[60vh] w-[60vh] rounded-full bg-accent-blue/20 blur-[150px] animate-drift-slow" />
       </div>
 
       {/* ── Content ──────────────────────────────────────────── */}
-      <motion.div style={{ y: contentY, opacity: fade }} className="container-site flex flex-1 flex-col justify-end pb-10 pt-32 sm:pb-14 lg:justify-center lg:pb-0 lg:pt-28">
+      <motion.div style={{ y: contentY, opacity: fade }} className="container-site flex flex-1 flex-col justify-end pb-6 pt-[50svh] sm:pb-10 sm:pt-[56svh] lg:justify-center lg:pb-0 lg:pt-24">
         <div className="max-w-[46rem]">
           <motion.p {...enter(0.1)} className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-2 pr-4 text-xs text-fog-200 backdrop-blur-md sm:text-[13px]">
             <span className="relative flex h-2 w-2 items-center justify-center">
@@ -86,29 +88,29 @@ export function Hero({ ready }: { ready: boolean }) {
             {profile.currentRole} <span className="text-fog-500">@</span> {profile.currentCompany}
           </motion.p>
 
-          <h1 className="text-display-xl font-semibold uppercase">
+          <h1 className="text-[clamp(3.25rem,12vw,5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.045em] lg:text-[clamp(5rem,7.2vw,7.5rem)]">
             {ready ? (
               <>
                 <SplitReveal text={profile.firstName} immediate delay={0.15} className="block" />
-                <SplitReveal text={profile.lastName} immediate delay={0.28} className="block text-gradient" />
+                <SplitReveal text={profile.lastName} immediate delay={0.28} className="block" wordClassName="text-gradient pr-[0.04em]" />
               </>
             ) : (
               <span className="opacity-0">{profile.name}</span>
             )}
           </h1>
 
-          <motion.p {...enter(0.55)} className="mt-7 text-2xl leading-[1.15] tracking-tight text-fog-50 sm:text-3xl lg:text-[2.35rem]">
+          <motion.p {...enter(0.55)} className="mt-6 text-2xl leading-[1.15] tracking-tight text-fog-50 sm:text-3xl lg:text-[2.35rem]">
             {profile.hero.titleLines[0]}{' '}
             <span className="font-serif italic text-fog-200">
               {profile.hero.titleLines.slice(1).join(' ')}
             </span>
           </motion.p>
 
-          <motion.p {...enter(0.68)} className="mt-6 max-w-xl text-[15px] leading-relaxed text-fog-400 sm:text-base">
+          <motion.p {...enter(0.68)} className="mt-5 max-w-[38rem] text-[15px] leading-relaxed text-fog-400 sm:text-base">
             {profile.hero.intro}
           </motion.p>
 
-          <motion.div {...enter(0.8)} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div {...enter(0.8)} className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic>
               <a href="#work" onClick={(e) => { e.preventDefault(); scrollToId('work'); }} className="btn btn-primary group">
                 Explore my work
@@ -126,7 +128,7 @@ export function Hero({ ready }: { ready: boolean }) {
       </motion.div>
 
       {/* ── Credential bar ───────────────────────────────────── */}
-      <motion.div {...enter(1)} className="container-site relative pb-8 pt-10 lg:pt-16">
+      <motion.div {...enter(1)} className="container-site relative pb-7 pt-10 lg:pt-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 lg:grid-cols-[repeat(4,1fr)_auto] lg:gap-10">
           {proof.map((p) => (
             <div key={p.k}>
@@ -147,7 +149,6 @@ export function Hero({ ready }: { ready: boolean }) {
               <span className="relative h-9 w-[1px] overflow-hidden bg-white/15">
                 <span className="absolute inset-x-0 top-0 h-1/2 animate-scrollcue bg-white" />
               </span>
-              <ArrowDown className="sr-only" />
             </a>
           </div>
         </div>

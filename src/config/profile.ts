@@ -77,7 +77,7 @@ export const profile = {
   hero: {
     titleLines: ['I build AI products —', 'and the communities', 'that ship them.'],
     intro:
-      'Forward Deployed Engineer at Snorkel AI, taking LLM systems from prototype to production with enterprise engineering teams. Outside the day job I found companies, run hackathons, and mentor the next wave of builders.',
+      'Forward Deployed Engineer at Snorkel AI, taking LLM systems from prototype to production with enterprise engineering teams. Outside the day job I run Driftsman, help organise hackathons, and mentor the next wave of builders.',
   },
 
   /** The personal-brand line, used in About + LinkedIn copy. */
@@ -136,7 +136,7 @@ export const profile = {
       type: 'Full-time', // TODO(confirm) employment type
       current: true,
       summary:
-        'Embedded with enterprise client teams to design, build and harden LLM-powered applications on top of Snorkel’s data-centric AI platform.',
+        'Embedded with enterprise client teams to design, build and harden LLM-powered applications in production.',
       highlights: [
         'Build and deploy LLM-powered solutions and enterprise integrations for client projects using Python, Java and LLM APIs.',
         'Work directly with client engineering teams to translate business requirements into production-ready features.',
@@ -151,7 +151,7 @@ export const profile = {
       period: 'Nov 2025 — Feb 2026',
       location: 'Remote · Nigeria',
       type: 'Internship',
-      summary: 'Built product features across the stack for a crypto trading platform.',
+      summary: 'Built product features across the stack for a trading platform.',
       highlights: [
         'Developed full-stack features supporting trading workflows using React, JavaScript and Node.js.',
         'Built and integrated REST APIs for trading data, user authentication and backend communication.',
@@ -413,7 +413,7 @@ export const profile = {
         title: 'National Hackathon Winner',
         event: 'CodeSangam 2024', // TODO(confirm) event name [brief]; resume confirms "National-level Hackathon Winner"
         year: '2024',
-        detail: 'First place at a national-level hackathon.', // TODO(confirm) placement wording
+        detail: 'Recognised as a winner at a national-level hackathon.', // TODO(confirm) add placement (e.g. 1st place) if applicable
       },
     ],
     mentoring: { count: '20+', label: 'Hackathons mentored', detail: 'Guiding teams from idea to demo — scoping, architecture, and pitch.' }, // TODO(confirm)

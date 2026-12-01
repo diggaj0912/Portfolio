@@ -27,7 +27,7 @@ export function About() {
       </p>
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
+        <Reveal className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <figure className="relative overflow-hidden rounded-[28px] border border-white/[0.08]">
             <img
               src="/images/headshot-900.webp"

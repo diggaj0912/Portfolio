@@ -25,7 +25,7 @@ export function Counter({ to, suffix = '', className }: { to: number; suffix?: s
   return (
     <span ref={ref} className={className} aria-label={`${to}${suffix}`}>
       <span aria-hidden="true" className="tabular-nums">
-        {value}
+        {value.toLocaleString('en-US')}
         {suffix}
       </span>
     </span>
